@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061846" />
+    <meta
+      name="description"
+      content="Anubhav Singh's interactive portfolio. Follow a marble through six machine learning and web projects, from financial risk to 3D design."
+    />
+    <title>Anubhav Singh • The Marble Run</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/images/hero-machine.webp" as="image" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.57-.3-5.28-1.29-5.28-5.73 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.3 5.72.42.37.79 1.07.79 2.15v3.17c0 .31.2.68.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8.3v10.3h3.2V9.3Zm1.6-5.1a1.86 1.86 0 1 0 0 3.72 1.86 1.86 0 0 0 0-3.72Zm3.6 5.1v10.3h3.2v-5.1c0-1.37.26-2.64 1.94-2.64 1.65 0 1.68 1.5 1.68 2.73v5.01h3.19v-5.66c0-2.8-.6-4.9-3.85-4.9a3.38 3.38 0 0 0-3.04 1.67V9.3Z"
+          fill-rule="evenodd"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5" /></symbol>
+    </svg>
+    <div class="world" aria-hidden="true">
+      <div id="fallback"></div>
+      <canvas id="tower"></canvas>
+      <div id="intro">
+        <div class="apparatus">
+          <img
+            class="machine"
+            src="assets/images/hero-machine.webp"
+            width="1024"
+            height="1460"
+            alt=""
+            fetchpriority="high"
+          />
+          <div id="marble"><img src="assets/images/marble.webp" alt="" /></div>
+          <i class="spark"></i><i class="spark second"></i>
+        </div>
+      </div>
+      <div id="dust"></div>
+      <div class="vignette"></div>
+    </div>
+    <header>
+      <a class="brand" href="#release" aria-label="Anubhav Singh, home"
+        ><img src="assets/images/logo.svg" alt="" width="68" height="42"
+      /></a>
+      <nav class="primary" aria-label="Main">
+        <a href="#release">Home</a>
+        <button data-open="projects">
+          Projects <svg><use href="#down" /></svg>
+        </button>
+        <button data-open="about">About</button>
+        <a href="#basin">Contact</a>
+      </nav>
+      <button class="copy" data-copy>
+        <svg><use href="#copy" /></svg><span>Copy email</span>
+      </button>
+      <button class="menu" data-open="projects" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20" /></svg>
+      </button>
+    </header>
+    <nav id="map" aria-label="Marble run stations"></nav>
+    <main>
+      <section id="release" class="active">
+        <div class="eyebrow">AI &amp; ML Developer</div>
+        <h1>Anubhav<br />Singh<span>.</span></h1>
+        <p>I build models that make decisions.</p>
+        <div class="actions">
+          <a href="#aml" class="primary-action start"
+            >Start the run <svg><use href="#arrow" /></svg
+          ></a>
+          <a
+            class="circle"
+            href="https://github.com/Anubhavsingh311"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            ><svg><use href="#github" /></svg
+          ></a>
+          <a
+            class="circle"
+            href="https://www.linkedin.com/in/anubhav-singh3116/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            ><svg><use href="#linkedin" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="aml">
+        <div class="eyebrow">01 / The network</div>
+        <h2>AML Transaction Scorer</h2>
+        <p>
+          I worked on a team of three to rank bank transfers by laundering risk, so reviewers can
+          check the riskiest first.
+        </p>
+        <div class="result"><strong>0.717</strong> PR-AUC</div>
+        <p class="fine">
+          64% of illicit transfers flagged at 78% precision. Time-based holdout from 5.08M synthetic
+          IBM transactions, 0.10% illicit.
+        </p>
+        <button class="inline" data-open="network">
+          Compare models <svg><use href="#out" /></svg>
+        </button>
+        <div class="links"></div>
+      </section>
+      <section id="fraud">
+        <div class="eyebrow">02 / The sorter</div>
+        <h2>Fraud Detection Pipeline</h2>
+        <p>
+          I used a Random Forest to flag rare card fraud and kept SMOTE inside cross-validation to
+          avoid data leakage.
+        </p>
+        <div class="counts" id="counts">
+          <div><b>83</b>Caught</div>
+          <div><b>20</b>False alarms</div>
+          <div><b>15</b>Missed</div>
+        </div>
+        <p class="fine">
+          84.7% recall, 80.6% precision. Red marbles represent all 98 frauds in 56,962 test
+          transactions. White marbles are a sample.
+        </p>
+        <button id="sort" class="inline">Run the sorter</button>
+        <div class="links"></div>
+      </section>
+      <section id="delivery">
+        <div class="eyebrow">03 / The city</div>
+        <h2>Food Delivery Time Prediction</h2>
+        <p>I estimated arrival times from distance, pickup delay and calendar features.</p>
+        <div class="result"><strong>3.05 min</strong> mean absolute error</div>
+        <p class="fine">
+          LightGBM achieved 0.83 R² on 8,542 held-out orders. Linear regression’s mean error was
+          4.78 minutes.
+        </p>
+        <div class="switches">
+          <label
+            >Traffic<select id="traffic">
+              <option>Low</option>
+              <option>Busy</option>
+              <option>Jam</option>
+            </select></label
+          >
+          <label
+            >Weather<select id="weather">
+              <option>Clear</option>
+              <option>Rain</option>
+              <option>Fog</option>
+            </select></label
+          >
+        </div>
+        <small>City simulation for illustration only.</small>
+        <div class="links"></div>
+      </section>
+      <section id="gate">
+        <div class="eyebrow">04 / The gate</div>
+        <h2>Diabetes Risk Model</h2>
+        <p>
+          A lower threshold catches more cases but raises more false alarms. Move the gate to see
+          the trade-off.
+        </p>
+        <label class="range"
+          >Threshold <output for="threshold">0.21</output>
+          <input id="threshold" type="range" min="0.10" max="0.70" step="0.01" value="0.21" />
+        </label>
+        <div class="measurements"></div>
+        <p class="fine">
+          Gradient Boosting validation curve. On test data at 0.21: 79% recall, 73% precision.
+          Earlier experiments used test rows. For education, not medical use.
+        </p>
+        <div class="links"></div>
+      </section>
+      <section id="orrery">
+        <div class="eyebrow">05 / The orrery</div>
+        <h2>3D Web Design Skill</h2>
+        <p>
+          I built a reusable AI skill for scroll-driven 3D pages. It pairs a Three.js and Anime.js
+          starter with a headless verifier.
+        </p>
+        <div class="steps" role="group" aria-label="Animation stages">
+          <button>Draw</button><button>Explode</button><button>Assemble</button>
+        </div>
+        <p class="fine">
+          Scroll through the brass orrery or select a stage to inspect its construction.
+        </p>
+        <div class="links"></div>
+      </section>
+      <section id="press">
+        <div class="eyebrow">06 / The press</div>
+        <h2>Resume-to-Portfolio Generator</h2>
+        <p>
+          Plain text goes in. A portfolio page comes out. I helped build a Python tool that uses
+          Gemini to turn a résumé into a website.
+        </p>
+        <div class="result"><strong>37 of 50</strong> commits by me</div>
+        <button class="inline" id="print">Run the press</button>
+        <div class="links"></div>
+      </section>
+      <section id="basin">
+        <div class="eyebrow">07 / The finish</div>
+        <h2>Let’s build the next one<span>.</span></h2>
+        <p>
+          I’m Anubhav, a B.Tech student in AI and ML at GLA University, Mathura. Get in touch about
+          projects and opportunities.
+        </p>
+        <a class="email" href="mailto:anubhav.singh.chaudary311@gmail.com"
+          >anubhav.singh.chaudary311@gmail.com</a
+        >
+        <div class="actions">
+          <button class="primary-action" data-copy>
+            <svg><use href="#copy" /></svg><span>Copy email</span>
+          </button>
+          <button class="inline" data-open="about">More about me</button>
+        </div>
+        <a class="replay" href="#release"
+          ><svg><use href="#arrow" /></svg> Run it again</a
+        >
+      </section>
+    </main>
+    <footer>
+      <div class="controls">
+        <button id="sound" aria-pressed="false">
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>Sound <span>off</span>
+        </button>
+        <button id="pause" aria-label="Pause motion" title="Pause motion">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+        </button>
+      </div>
+      <button id="explore"><i></i>Scroll to explore</button>
+      <button id="station-label" data-open="projects">
+        <b>00</b><i></i><span>The release</span>
+      </button>
+    </footer>
+    <dialog id="projects" aria-label="All projects">
+      <div class="eyebrow">The Marble Run</div>
+      <h2>Projects</h2>
+      <div class="list"></div>
+      <div class="extras">
+        <a href="#release">Home</a><button data-open="about">About</button
+        ><a href="#basin">Contact</a>
+      </div>
+    </dialog>
+    <dialog id="about" aria-label="About Anubhav Singh">
+      <div class="eyebrow">About me</div>
+      <h2>Anubhav Singh<span>.</span></h2>
+      <p>
+        I’m a second-year AI and ML student in Mathura, India. I like building models and finding
+        ways to show how they make decisions. That’s why each project here has its own machine.
+      </p>
+      <h3>Experience</h3>
+      <p>Data Science Intern at Decodelabs<br /><small>Remote · June to July 2026</small></p>
+      <h3>Education</h3>
+      <p>
+        B.Tech, AI and ML · GLA University, Mathura<br /><small>2025 to 2029 · CGPA 8.58</small>
+      </p>
+      <h3>Certifications</h3>
+      <ul id="certs"></ul>
+      <h3>More work</h3>
+      <div id="more"></div>
+      <div class="extras" id="profiles"></div>
+    </dialog>
+    <dialog id="network" aria-label="Transaction scorer results">
+      <div class="eyebrow">AML Transaction Scorer</div>
+      <h2>Model comparison</h2>
+      <p>
+        The network is an illustration. Each bead is an account, each wire a transfer. Money
+        spreading out, then converging on another account, is a pattern worth reviewing.
+      </p>
+      <h3>PR-AUC · time-based holdout</h3>
+      <div id="bars"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
